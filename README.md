@@ -6,14 +6,14 @@ Built for UniFi Protect cameras, and a drop-in replacement for [PiPup](https://g
 When someone rings the doorbell, Home Assistant (or anything that can send an HTTP request) tells the TV to show
 a small live camera window over whatever you are watching, then it disappears on its own.
 
-## Why not PiPup?
+## Differences from PiPup
 
-PiPup uses Android's old `VideoView`, which can't play the streams UniFi Protect hands out. UniFi TV Pop uses
-[Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer) instead and:
+PiPup plays video with Android's `VideoView`, which can't open the `rtsps://` links UniFi Protect gives you.
+UniFi TV Pop uses [Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer). It:
 
 - plays UniFi Protect streams. Paste the `rtsps://…:7441/…?enableSrtp` link from Protect and it is converted to
   the equivalent plain RTSP stream on port 7447 automatically
-- forces RTSP over TCP, which survives Wi-Fi and VLANs far better than UDP
+- forces RTSP over TCP, because RTP over UDP is often dropped by firewalls between VLANs
 - plays H.265/HEVC (newer UniFi cameras) and H.264 with the TV's hardware decoder
 - also plays HLS (for example Home Assistant's camera proxy), MP4, images and web pages
 - keeps PiPup's API and port (7979), so existing automations work unchanged
@@ -43,7 +43,7 @@ PiPup uses Android's old `VideoView`, which can't play the streams UniFi Protect
      -Body '{"title":"Front door","message":"Motion","duration":20,"media":{"video":{"uri":"rtsps://<nvr-ip>:7441/<token>?enableSrtp","width":480}}}'
    ```
 
-Replacing PiPup? Disable it first, because only one app can use port 7979:
+If PiPup is installed on the TV, disable it first. Only one app can use port 7979:
 `adb shell pm disable-user --user 0 nyc.savin.pipup` (undo with `pm enable`).
 
 ## Documentation

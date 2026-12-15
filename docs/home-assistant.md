@@ -77,5 +77,4 @@ Add a condition on your TV's `media_player` entity so pop-ups aren't sent to a s
 
 ## Coming from PiPup
 
-Your existing PiPup `rest_command` keeps working: same port, same paths, same JSON fields. The only change is that
-UniFi links now actually play.
+An existing PiPup `rest_command` works without changes: the port, paths and JSON fields are the same.

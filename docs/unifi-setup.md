@@ -19,7 +19,7 @@ rtsp://192.168.30.30:7447/AbCdEf123456
 ExoPlayer cannot play SRTP, and the plain RTSP stream on port 7447 is the same video. The rewrite only applies to
 `rtsps://` links on port 7441, so links from other cameras are left untouched.
 
-> The token in the link is a password for that stream. Treat it like one.
+> Anyone who has the link can watch the stream, so keep it out of public files.
 
 ## Firewall and VLANs
 

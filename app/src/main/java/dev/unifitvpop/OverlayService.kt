@@ -155,7 +155,7 @@ class OverlayService : Service() {
             .build()
         val item = MediaItem.fromUri(url)
         if (url.startsWith("rtsp", ignoreCase = true)) {
-            // UDP is often dropped on Wi-Fi/VLANs; TCP interleaving is what UniFi streams handle best.
+            // RTP over UDP is often dropped by firewalls between VLANs; interleaved TCP uses the one RTSP connection.
             p.setMediaSource(RtspMediaSource.Factory().setForceUseRtpTcp(true).createMediaSource(item))
         } else {
             p.setMediaItem(item) // HLS (e.g. Home Assistant camera proxy), DASH or plain files
